@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Hug Day 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#ffeaf4,#fff5fa);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+.container{
+  max-width:700px;
+  padding:30px;
+}
+
+h1{
+  font-size:32px;
+  color:#c2185b;
+  animation:heartbeat 2s infinite;
+}
+
+#text{
+  font-size:18px;
+  margin-top:20px;
+  min-height:100px;
+  color:#5c0033;
+  line-height:1.8;
+  transition:opacity 1s ease;
+}
+
+.buttons{
+  margin-top:25px;
+  display:none;
+}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:#ff4d88;
+  color:white;
+}
+
+.no{
+  background:#ccc;
+  color:black;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.07);}
+  100%{transform:scale(1);}
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+.final{
+  font-size:22px;
+  color:#b30059;
+  margin-top:20px;
+  animation:fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+.glow{
+  font-size:24px;
+  color:#ff1493;
+  font-weight:bold;
+  text-shadow:0 0 10px #ff69b4, 0 0 20px #ff1493;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 5px #ff69b4;}
+  to{text-shadow:0 0 20px #ff1493;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Happy Hug Day 🤍🫂</h1>
+  <div id="text"></div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="finalHug()">Hug dogi 🤍</button>
+    <button class="no" onclick="locked()">Nahi 😏</button>
+  </div>
+
+  <div id="final"></div>
+</div>
+
+<script>
+
+const lines = [
+  "Jab tum paas hoti ho… sab theek lagne lagta hai.",
+  "Kabhi kabhi bas ek hug hi kaafi hota hai.",
+  "Main zyada bol nahi paata…",
+  "Par jab tumhe pakadta hoon… dil sab keh deta hai.",
+  "Tum meri safe place ho 🤍",
+  "Toh aaj Hug Day par… ek sawaal hai 🫂"
+];
+
+let i = 0;
+
+function showText(){
+  if(i < lines.length){
+    document.getElementById("text").style.opacity=0;
+    setTimeout(()=>{
+      document.getElementById("text").innerText = lines[i];
+      document.getElementById("text").style.opacity=1;
+      i++;
+    },500);
+    setTimeout(showText,3000);
+  } else {
+    document.getElementById("buttons").style.display="block";
+  }
+}
+
+showText();
+
+/* floating hearts */
+for(let j=0;j<35;j++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="🤍";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=4+Math.random()*4+"s";
+  document.body.appendChild(heart);
+}
+
+function locked(){
+  alert("Error 404 ❌ Nahi allowed 😌🤍");
+}
+
+function finalHug(){
+  document.getElementById("buttons").style.display="none";
+  document.getElementById("text").innerHTML="";
+  document.getElementById("final").innerHTML=
+  "<div class='final'>Aao idhar 🫂🤍<br><br>Happy Hug Day 💞<br>Hamesha tumhara safe place rahunga.<br><br><span class='glow'>I love you jaan 🦋</span></div>";
+}
+
+</script>
+
+</body>
+</html>
